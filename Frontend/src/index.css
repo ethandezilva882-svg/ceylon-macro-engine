@@ -78,3 +78,26 @@ a:hover { color: var(--accent-hover); }
   .container { padding: 0 16px; }
   .stat-grid { grid-template-columns: 1fr; }
 }
+
+/* ---- Phase 4 additions ---- */
+.controls-bar { display: flex; flex-wrap: wrap; gap: 16px 24px; align-items: flex-end; margin: 16px 0 24px; padding: 16px; background: #fff; border: 1px solid #E2E8F0; border-radius: 8px; }
+.field { display: flex; flex-direction: column; gap: 4px; font-size: 14px; color: #4A5568; }
+.field input[type="date"], .field select { padding: 6px 8px; border: 1px solid #CBD5E0; border-radius: 6px; font: inherit; color: #1A202C; background: #fff; }
+.check-row { display: flex; gap: 16px; flex-wrap: wrap; font-size: 14px; }
+.check-row label { display: flex; gap: 6px; align-items: center; cursor: pointer; }
+.table-wrap { overflow-x: auto; margin: 8px 0 32px; }
+.data-table { width: 100%; border-collapse: collapse; font-size: 14px; font-variant-numeric: tabular-nums; }
+.data-table th, .data-table td { text-align: right; padding: 8px 12px; border-bottom: 1px solid #E2E8F0; }
+.data-table th:first-child, .data-table td:first-child { text-align: left; }
+.data-table th { color: #4A5568; font-weight: 600; }
+.table-actions { display: flex; gap: 12px; align-items: center; margin: 8px 0; }
+.btn-outline { padding: 6px 12px; border: 1px solid #0F7B6C; border-radius: 6px; background: #fff; color: #0F7B6C; font: inherit; font-size: 14px; cursor: pointer; text-decoration: none; display: inline-block; }
+.btn-outline:hover { background: #F0FFF4; }
+.badge { display: inline-block; padding: 2px 8px; border-radius: 999px; font-size: 12px; font-weight: 600; background: #EDF2F7; color: #2D3748; }
+.badge-RATE_HIKE, .badge-INFLATION_SPIKE { background: #FED7D7; color: #9B2C2C; }
+.badge-RATE_CUT { background: #C6F6D5; color: #276749; }
+.badge-LKR_DEPRECIATION { background: #FEFCBF; color: #975A16; }
+.event-item { background: #fff; border: 1px solid #E2E8F0; border-radius: 8px; padding: 16px; margin-bottom: 12px; }
+.event-item h3 { margin: 8px 0 4px; font-size: 16px; }
+.event-meta { display: flex; gap: 12px; align-items: center; font-size: 14px; color: #4A5568; }
+.callout { border-left: 4px solid #D69E2E; background: #FFFAF0; padding: 12px 16px; margin: 12px 0; font-size: 14px; color: #4A5568; }

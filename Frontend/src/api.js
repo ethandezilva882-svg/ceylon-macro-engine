@@ -23,6 +23,8 @@ export const api = {
     ),
   events: () => get("/events").then((r) => [...r].sort(byDate)),
   summary: () => get("/summary"),
+  rateVsInflation: (lag_months = 6) => get("/correlation/rate-vs-inflation", { lag_months }),
+  lkrVsInflation: (window_days = 90) => get("/correlation/lkr-vs-inflation", { window_days }),
 };
 
 // The API returns decimals as strings ("9.00"), so convert before any maths.

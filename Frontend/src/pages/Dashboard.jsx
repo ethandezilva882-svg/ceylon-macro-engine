@@ -44,7 +44,7 @@ export default function Dashboard() {
   const [years, setYears] = useState(5);
 
   const rateRows = useMemo(
-    () => (rates.data ?? []).map((r) => ({ t: toT(r.date), sdfr: num(r.sdfr), slfr: num(r.slfr) })),
+    () => (rates.data ?? []).map((r) => ({ t: toT(r.date), sdfr: num(r.sdfr), slfr: num(r.slfr), opr: num(r.opr) })),
     [rates.data]
   );
   const inflRows = useMemo(
@@ -63,7 +63,7 @@ export default function Dashboard() {
 
   const evs = events.data ?? [];
 
-  const [rNow, rPrev] = lastTwo(rates.data, "sdfr");
+  const [rNow, rPrev] = lastTwo(rates.data, "opr");
   const inflKey = inflation.data.some((r) => r.ccpi_yoy != null) ? "ccpi_yoy" : "ncpi_yoy";
   const [iNow, iPrev] = lastTwo(inflation.data, inflKey);
   const [fNow, fPrev] = lastTwo(fx.data, "rate");
@@ -79,9 +79,9 @@ export default function Dashboard() {
 
       <div className="stat-grid">
         <StatCard
-          label="CBSL policy rate (SDFR)"
-          value={rNow ? `${num(rNow.sdfr).toFixed(2)}%` : "n/a"}
-          delta={rNow && rPrev ? num(rNow.sdfr) - num(rPrev.sdfr) : null}
+          label="CBSL policy rate (OPR)"
+          value={rNow ? `${num(rNow.opr).toFixed(2)}%` : "n/a"}
+          delta={rNow && rPrev ? num(rNow.opr) - num(rPrev.opr) : null}
           unit="pts"
           note="vs previous decision"
           asOf={rNow?.date}
@@ -125,6 +125,7 @@ export default function Dashboard() {
         lines={[
           { key: "sdfr", name: "SDFR", color: "#667EEA" },
           { key: "slfr", name: "SLFR", color: "#9F7AEA" },
+          { key: "opr", name: "OPR (from Nov 2024)", color: "#38A169" },
         ]}
       />
       <TimeChart

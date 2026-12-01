@@ -1,6 +1,9 @@
 ﻿import { BrowserRouter, Routes, Route, NavLink, Link } from "react-router-dom";
 import Dashboard from "./pages/Dashboard";
 import Placeholder from "./pages/Placeholder";
+import Macro from "./pages/Macro";
+import Events from "./pages/Events";
+import Correlation from "./pages/Correlation";
 
 export default function App() {
   return (
@@ -21,9 +24,9 @@ export default function App() {
       <main>
         <Routes>
           <Route path="/" element={<Dashboard />} />
-          <Route path="/macro" element={<Placeholder title="Macro Explorer" />} />
-          <Route path="/correlation" element={<Placeholder title="Correlation" />} />
-          <Route path="/events" element={<Placeholder title="Events" />} />
+          <Route path="/macro" element={<Macro />} />
+          <Route path="/correlation" element={<Correlation />} />
+          <Route path="/events" element={<Events />} />
           <Route path="/basket" element={<Placeholder title="Basket Builder" />} />
           <Route path="/login" element={<Placeholder title="Login" />} />
           <Route path="/register" element={<Placeholder title="Register" />} />

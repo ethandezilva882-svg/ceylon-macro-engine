@@ -36,6 +36,7 @@ export default function TimeChart({ title, yLabel, unit = "", data, lines, event
                 label={{ value: "Date", position: "insideBottom", offset: -14, fontSize: 12 }}
               />
               <YAxis
+                domain={["auto", "auto"]}
                 tick={{ fontSize: 12 }}
                 width={56}
                 label={{ value: yLabel, angle: -90, position: "insideLeft", fontSize: 12 }}

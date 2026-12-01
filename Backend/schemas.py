@@ -20,6 +20,7 @@ class CbslRateOut(BaseModel):
     date: date
     sdfr: Decimal
     slfr: Decimal
+    opr: Optional[Decimal] = None
     bank_rate: Optional[Decimal] = None
     change_bps: Optional[int] = None
     notes: Optional[str] = None

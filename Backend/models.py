@@ -14,6 +14,7 @@ class CbslRate(Base):
     date       = Column(Date, nullable=False, unique=True)
     sdfr       = Column(Numeric(5, 2), nullable=False)
     slfr       = Column(Numeric(5, 2), nullable=False)
+    opr       = Column(Numeric(5, 2), nullable=True)
     bank_rate  = Column(Numeric(5, 2))
     change_bps = Column(Integer, default=0)
     notes      = Column(Text)

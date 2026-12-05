@@ -101,3 +101,4 @@ a:hover { color: var(--accent-hover); }
 .event-item h3 { margin: 8px 0 4px; font-size: 16px; }
 .event-meta { display: flex; gap: 12px; align-items: center; font-size: 14px; color: #4A5568; }
 .callout { border-left: 4px solid #D69E2E; background: #FFFAF0; padding: 12px 16px; margin: 12px 0; font-size: 14px; color: #4A5568; }
+.freshness { font-size: 13px; color: #4A5568; margin: 24px 0 8px; }

@@ -93,3 +93,11 @@ class Basket(Base):
     other_weight       = Column(Numeric(5, 2), nullable=False, default=5.00)
     created_at         = Column(DateTime(timezone=True), server_default=func.now())
     updated_at         = Column(DateTime(timezone=True), server_default=func.now(), onupdate=func.now())
+
+
+class DataRefresh(Base):
+    __tablename__ = "data_refreshes"
+
+    id                  = Column(Integer, primary_key=True)
+    files_downloaded_at = Column(DateTime(timezone=True), nullable=False)
+    created_at          = Column(DateTime(timezone=True), server_default=func.now())

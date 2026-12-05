@@ -71,6 +71,14 @@ class SummaryOut(BaseModel):
     latest_exchange_rates: list[ExchangeRateOut] = []
 
 
+class FreshnessOut(BaseModel):
+    files_downloaded_at: Optional[datetime] = None
+    age_days: Optional[int] = None
+    stale: bool
+    latest_inflation_month: Optional[date] = None
+    latest_exchange_month: Optional[date] = None
+
+
 class RateInflationPoint(BaseModel):
     month: str
     rate: float

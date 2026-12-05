@@ -18,7 +18,7 @@ from sqlalchemy import text
 from sqlalchemy.orm import Session
 
 from Backend.database import get_db
-from Backend.routers import rates, inflation, exchange, events, summary, correlation, auth, basket
+from Backend.routers import rates, inflation, exchange, events, summary, correlation, auth, basket, freshness
 from Backend.scheduler import start_scheduler, shutdown_scheduler
 
 FRONTEND_ORIGIN = os.getenv("FRONTEND_ORIGIN", "http://localhost:5173")
@@ -64,3 +64,4 @@ app.include_router(summary.router, prefix="/api")
 app.include_router(correlation.router, prefix="/api")
 app.include_router(auth.router, prefix="/api")
 app.include_router(basket.router, prefix="/api")
+app.include_router(freshness.router, prefix="/api")

@@ -28,7 +28,7 @@ def create_tables():
 @pytest.fixture(autouse=True)
 def clean_db():
     with engine.begin() as conn:
-        conn.execute(text("TRUNCATE users, baskets, inflation_data RESTART IDENTITY CASCADE"))
+        conn.execute(text("TRUNCATE users, baskets, inflation_data, data_refreshes RESTART IDENTITY CASCADE"))
     yield
 
 

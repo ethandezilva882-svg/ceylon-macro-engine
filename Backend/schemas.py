@@ -10,7 +10,14 @@ from datetime import date, datetime
 from decimal import Decimal
 from typing import Optional
 
-from pydantic import BaseModel, ConfigDict, Field, model_validator
+from pydantic import (
+    BaseModel,
+    ConfigDict,
+    EmailStr,
+    Field,
+    field_validator,
+    model_validator,
+)
 
 
 class CbslRateOut(BaseModel):
@@ -71,6 +78,14 @@ class SummaryOut(BaseModel):
     latest_exchange_rates: list[ExchangeRateOut] = []
 
 
+class FreshnessOut(BaseModel):
+    files_downloaded_at: Optional[datetime] = None
+    age_days: Optional[int] = None
+    stale: bool
+    latest_inflation_month: Optional[date] = None
+    latest_exchange_month: Optional[date] = None
+
+
 class RateInflationPoint(BaseModel):
     month: str
     rate: float
@@ -97,14 +112,29 @@ class FxInflationCorrelationOut(BaseModel):
     points: list[FxInflationPoint] = []
 
 
+MAX_PASSWORD_BYTES = 72         # bcrypt silently ignores anything past 72 bytes
+
+
+# EmailStr checks the format, lowercases the domain, and rejects anything over
+# 254 characters (inside the users.email VARCHAR(255) column). It is used for
+# register AND login so both look the user up with the same normalised string.
 class UserCreate(BaseModel):
-    email: str
-    password: str = Field(min_length=8)
+    email: EmailStr
+    password: str = Field(min_length=8, max_length=MAX_PASSWORD_BYTES)
+
+    @field_validator("password")
+    @classmethod
+    def password_fits_bcrypt(cls, value: str) -> str:
+        # Characters are not bytes: 25 euro signs is only 25 characters but 75 bytes.
+        if len(value.encode("utf-8")) > MAX_PASSWORD_BYTES:
+            raise ValueError(f"Password must be at most {MAX_PASSWORD_BYTES} bytes long.")
+        return value
 
 
 class UserLogin(BaseModel):
-    email: str
-    password: str
+    email: EmailStr
+    # Generous cap so nobody can make the server hash a huge string.
+    password: str = Field(min_length=1, max_length=128)
 
 
 class UserOut(BaseModel):

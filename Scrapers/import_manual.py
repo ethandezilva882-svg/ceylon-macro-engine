@@ -15,13 +15,14 @@ from sqlalchemy import text, inspect
 sys.path.append(os.path.join(os.path.dirname(__file__), ".."))
 
 from Backend.database import SessionLocal
-from Backend.models import CbslRate, InflationData, ExchangeRate
+from Backend.models import CbslRate, InflationData, ExchangeRate, DataRefresh
 from Scrapers.validation import (
     validate_date, validate_numeric_range, ValidationError,
     SDFR_SLFR_RANGE, CPI_INDEX_RANGE, CPI_YOY_RANGE, EXCHANGE_RATE_RANGE, log_skip,
 )
 
 DATA = Path(__file__).resolve().parent.parent / "Data"
+SOURCE_FILES = ["policy_rates.xlsx", "ccpi.xlsx", "ncpi.xlsx", "fx_monthly_avg.xlsx"]
 DATE_RE = re.compile(r"^\d{2}\.\d{2}\.\d{4}$")
 MONTHS = {
     "January": 1, "February": 2, "March": 3, "April": 4, "May": 5, "June": 6,
@@ -111,6 +112,7 @@ def import_policy(db):
     print(f"OPR: set on {set_n} rows")
     if unmatched:
         print(f"OPR dates with no matching cbsl_rates row (not stored): {unmatched}")
+    return True
 
 
 # ---------- inflation ----------
@@ -180,6 +182,7 @@ def import_inflation(db):
         ins += 1
     db.commit()
     print(f"Inflation: inserted {ins}, filled gaps in {upd}, already complete {skip_ex}, invalid {bad}")
+    return True
 
 
 # ---------- exchange rates ----------
@@ -250,6 +253,7 @@ def import_fx(db):
     print(f"FX: replaced {before} old rows with {len(records)} verified rows ({bad} rejected)")
     last = [(d, r) for d, c, r in records if c == "USD"][-3:]
     print("Latest USD/LKR monthly averages:", last)
+    return True
 
 
 def run_events():
@@ -264,17 +268,36 @@ def run_events():
         print(f"Event detection failed: {e}")
 
 
+def record_refresh():
+    """Stamp the DB with the age of the OLDEST source file, so re-running on old files doesn't look fresh."""
+    oldest = min((DATA / n).stat().st_mtime for n in SOURCE_FILES)
+    when = datetime.datetime.fromtimestamp(oldest, tz=datetime.timezone.utc)
+    db = SessionLocal()
+    try:
+        db.add(DataRefresh(files_downloaded_at=when))
+        db.commit()
+        print(f"\nRefresh recorded. Oldest source file is from {when.astimezone():%Y-%m-%d %H:%M}")
+    finally:
+        db.close()
+
+
 def main():
+    ok = True
     for step in (import_policy, import_inflation, import_fx):
         db = SessionLocal()
         try:
-            step(db)
+            ok = bool(step(db)) and ok
         except Exception as e:
             db.rollback()
             print(f"{step.__name__} FAILED: {e}")
+            ok = False
         finally:
             db.close()
     run_events()
+    if ok:
+        record_refresh()
+    else:
+        print("\nSome imports failed or were skipped. Refresh NOT recorded.")
 
 
 if __name__ == "__main__":

@@ -4,6 +4,7 @@ import Placeholder from "./pages/Placeholder";
 import Macro from "./pages/Macro";
 import Events from "./pages/Events";
 import Correlation from "./pages/Correlation";
+import DataFreshness from "./components/DataFreshness";
 
 export default function App() {
   return (
@@ -32,6 +33,8 @@ export default function App() {
           <Route path="/register" element={<Placeholder title="Register" />} />
         </Routes>
       </main>
+
+      <DataFreshness />
 
       <footer className="site-footer">
         <div className="container">

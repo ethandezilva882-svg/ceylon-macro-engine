@@ -14,11 +14,13 @@ from contextlib import asynccontextmanager
 
 from fastapi import FastAPI, Depends
 from fastapi.middleware.cors import CORSMiddleware
+from slowapi.errors import RateLimitExceeded
 from sqlalchemy import text
 from sqlalchemy.orm import Session
 
 from Backend.database import get_db
-from Backend.routers import rates, inflation, exchange, events, summary, correlation, auth, basket
+from Backend.limiter import limiter, rate_limit_exceeded_handler
+from Backend.routers import rates, inflation, exchange, events, summary, correlation, auth, basket, freshness
 from Backend.scheduler import start_scheduler, shutdown_scheduler
 
 FRONTEND_ORIGIN = os.getenv("FRONTEND_ORIGIN", "http://localhost:5173")
@@ -36,6 +38,9 @@ app = FastAPI(
     version="0.1.0",
     lifespan=lifespan,
 )
+
+app.state.limiter = limiter
+app.add_exception_handler(RateLimitExceeded, rate_limit_exceeded_handler)
 
 app.add_middleware(
     CORSMiddleware,
@@ -64,3 +69,4 @@ app.include_router(summary.router, prefix="/api")
 app.include_router(correlation.router, prefix="/api")
 app.include_router(auth.router, prefix="/api")
 app.include_router(basket.router, prefix="/api")
+app.include_router(freshness.router, prefix="/api")

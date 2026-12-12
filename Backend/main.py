@@ -14,10 +14,12 @@ from contextlib import asynccontextmanager
 
 from fastapi import FastAPI, Depends
 from fastapi.middleware.cors import CORSMiddleware
+from slowapi.errors import RateLimitExceeded
 from sqlalchemy import text
 from sqlalchemy.orm import Session
 
 from Backend.database import get_db
+from Backend.limiter import limiter, rate_limit_exceeded_handler
 from Backend.routers import rates, inflation, exchange, events, summary, correlation, auth, basket, freshness
 from Backend.scheduler import start_scheduler, shutdown_scheduler
 
@@ -36,6 +38,9 @@ app = FastAPI(
     version="0.1.0",
     lifespan=lifespan,
 )
+
+app.state.limiter = limiter
+app.add_exception_handler(RateLimitExceeded, rate_limit_exceeded_handler)
 
 app.add_middleware(
     CORSMiddleware,

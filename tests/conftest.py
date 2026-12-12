@@ -14,6 +14,7 @@ from sqlalchemy import text
 
 from Backend.database import engine, Base, SessionLocal
 from Backend import models  # noqa: F401  (registers tables on Base)
+from Backend.limiter import limiter
 from Backend.main import app
 
 assert engine.url.database == "ceylon_test", "Refusing to run tests against a non-test DB"
@@ -29,6 +30,14 @@ def create_tables():
 def clean_db():
     with engine.begin() as conn:
         conn.execute(text("TRUNCATE users, baskets, inflation_data, data_refreshes RESTART IDENTITY CASCADE"))
+    yield
+
+
+@pytest.fixture(autouse=True)
+def reset_rate_limits():
+    # The limiter lives in process memory, so without this the registrations
+    # from earlier tests would eat the budget of later ones.
+    limiter.reset()
     yield
 
 

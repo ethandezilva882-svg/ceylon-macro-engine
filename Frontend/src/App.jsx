@@ -1,4 +1,7 @@
-﻿import { BrowserRouter, Routes, Route, NavLink, Link } from "react-router-dom";
+﻿import { useState } from "react";
+import { BrowserRouter, Routes, Route, NavLink, Link, Navigate } from "react-router-dom";
+import AuthPage from "./pages/AuthPage";
+import { getSession, saveSession, clearSession } from "./session";
 import Dashboard from "./pages/Dashboard";
 import Placeholder from "./pages/Placeholder";
 import Macro from "./pages/Macro";
@@ -8,6 +11,18 @@ import Correlation from "./pages/Correlation";
 import DataFreshness from "./components/DataFreshness";
 
 export default function App() {
+  const [session, setSession] = useState(getSession);
+  const signIn = (result) => {
+    saveSession(result);
+    setSession(getSession());
+  };
+  const signOut = () => {
+    clearSession();
+    setSession(null);
+  };
+  const authPage = (mode) =>
+    session ? <Navigate to="/" replace /> : <AuthPage key={mode} mode={mode} onSignedIn={signIn} />;
+
   return (
     <BrowserRouter>
       <header className="site-header">
@@ -18,7 +33,14 @@ export default function App() {
             <NavLink to="/macro">Macro</NavLink>
             <NavLink to="/correlation">Correlation</NavLink>
             <NavLink to="/events">Events</NavLink>
-            <NavLink to="/login">Login</NavLink>
+            {session ? (
+              <button type="button" onClick={signOut} title={session.email}>Log out</button>
+            ) : (
+              <>
+                <NavLink to="/login">Log in</NavLink>
+                <NavLink to="/register">Sign up</NavLink>
+              </>
+            )}
           </nav>
         </div>
       </header>
@@ -31,8 +53,8 @@ export default function App() {
           <Route path="/events" element={<Events />} />
           <Route path="/privacy" element={<Privacy />} />
           <Route path="/basket" element={<Placeholder title="Basket Builder" />} />
-          <Route path="/login" element={<Placeholder title="Login" />} />
-          <Route path="/register" element={<Placeholder title="Register" />} />
+          <Route path="/login" element={authPage("login")} />
+          <Route path="/register" element={authPage("register")} />
         </Routes>
       </main>
 

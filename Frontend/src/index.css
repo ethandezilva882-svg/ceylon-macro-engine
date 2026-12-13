@@ -102,3 +102,10 @@ a:hover { color: var(--accent-hover); }
 .event-meta { display: flex; gap: 12px; align-items: center; font-size: 14px; color: #4A5568; }
 .callout { border-left: 4px solid #D69E2E; background: #FFFAF0; padding: 12px 16px; margin: 12px 0; font-size: 14px; color: #4A5568; }
 .freshness { font-size: 13px; color: #4A5568; margin: 24px 0 8px; }
+
+.auth-card { max-width: 380px; margin: 0 auto; display: flex; flex-direction: column; gap: 14px; }
+.auth-card p { margin: 0; font-size: 14px; }
+.auth-card input { padding: 8px 10px; border: 1px solid #CBD5E0; border-radius: 6px; font: inherit; }
+.auth-card .btn { border: 0; font: inherit; font-weight: 600; cursor: pointer; }
+.auth-card .btn:disabled { opacity: 0.6; cursor: wait; }
+.nav button { padding: 6px 12px; border: 0; background: none; color: var(--text2); font: inherit; font-size: 15px; cursor: pointer; }

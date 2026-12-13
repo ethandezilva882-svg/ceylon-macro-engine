@@ -40,7 +40,7 @@ export default function App() {
         <div className="container">
           <span>Data source: Central Bank of Sri Lanka (CBSL)</span>
           <a href="https://github.com/ethandezilva882-svg/ceylon-macro-engine">GitHub</a>
-          <span>For educational purposes only, not financial advice.</span>
+          <span>Unofficial student project, not affiliated with CBSL. For educational purposes only, not financial advice.</span>
         </div>
       </footer>
     </BrowserRouter>

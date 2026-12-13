@@ -57,4 +57,4 @@ In active development.
 [ ] Deployment
 Disclaimer
 
-For educational purposes only. Not financial advice.
+Unofficial student project, not affiliated with or endorsed by the Central Bank of Sri Lanka (CBSL). For educational purposes only. Not financial advice.

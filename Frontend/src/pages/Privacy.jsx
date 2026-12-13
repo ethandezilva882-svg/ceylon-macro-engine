@@ -6,8 +6,8 @@ export default function Privacy() {
 
       <h2>What this site collects</h2>
       <p>
-        You can browse the data without an account. The sign-up and login pages are not available yet, and the site does
-        not set cookies or use analytics.
+        You can browse the data without an account. The site does not set cookies or use analytics. If you log in, a
+        sign-in token and your email address are kept in your browser until you log out or close the tab.
       </p>
       <p>
         Like most web servers, the server behind this site may record your IP address, the pages or data you request and
@@ -16,7 +16,7 @@ export default function Privacy() {
 
       <h2>Accounts</h2>
       <p>
-        The API has account endpoints for features still being built. An account stores an email address and a hashed
+        Accounts are for features still being built. An account stores an email address and a hashed
         password. IP addresses are also held briefly in memory to limit repeated sign-in attempts.
       </p>
 

@@ -12,9 +12,28 @@ async function get(path, params) {
   return res.json();
 }
 
+async function post(path, body) {
+  const res = await fetch(BASE + path, {
+    method: "POST",
+    headers: { "Content-Type": "application/json" },
+    body: JSON.stringify(body),
+  }).catch(() => {
+    throw new Error("Could not reach the server. Please try again.");
+  });
+  const data = await res.json().catch(() => null);
+  if (!res.ok) {
+    // FastAPI sends a string for its own errors and a list for validation errors.
+    const detail = Array.isArray(data?.detail) ? data.detail[0]?.msg : data?.detail;
+    throw new Error(detail || "Something went wrong. Please try again.");
+  }
+  return data;
+}
+
 const byDate = (a, b) => (a.date < b.date ? -1 : a.date > b.date ? 1 : 0);
 
 export const api = {
+  register: (email, password) => post("/auth/register", { email, password }),
+  login: (email, password) => post("/auth/login", { email, password }),
   rates: () => get("/rates").then((r) => [...r].sort(byDate)),
   inflation: () => get("/inflation").then((r) => [...r].sort(byDate)),
   exchange: (currency = "USD") =>

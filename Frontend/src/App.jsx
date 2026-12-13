@@ -3,6 +3,7 @@ import Dashboard from "./pages/Dashboard";
 import Placeholder from "./pages/Placeholder";
 import Macro from "./pages/Macro";
 import Events from "./pages/Events";
+import Privacy from "./pages/Privacy";
 import Correlation from "./pages/Correlation";
 import DataFreshness from "./components/DataFreshness";
 
@@ -28,6 +29,7 @@ export default function App() {
           <Route path="/macro" element={<Macro />} />
           <Route path="/correlation" element={<Correlation />} />
           <Route path="/events" element={<Events />} />
+          <Route path="/privacy" element={<Privacy />} />
           <Route path="/basket" element={<Placeholder title="Basket Builder" />} />
           <Route path="/login" element={<Placeholder title="Login" />} />
           <Route path="/register" element={<Placeholder title="Register" />} />
@@ -40,6 +42,7 @@ export default function App() {
         <div className="container">
           <span>Data source: Central Bank of Sri Lanka (CBSL)</span>
           <a href="https://github.com/ethandezilva882-svg/ceylon-macro-engine">GitHub</a>
+          <Link to="/privacy">Privacy</Link>
           <span>Unofficial student project, not affiliated with CBSL. For educational purposes only, not financial advice.</span>
         </div>
       </footer>

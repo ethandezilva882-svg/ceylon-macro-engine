@@ -75,7 +75,7 @@ export default function Dashboard() {
   return (
     <div className="container page">
       <h1>Sri Lanka Cost of Living</h1>
-      <p className="muted">Policy rates, inflation and the rupee, from CBSL data, updated daily.</p>
+      <p className="muted">Policy rates, inflation and the rupee, from CBSL data, updated manually from CBSL downloads.</p>
 
       <div className="stat-grid">
         <StatCard

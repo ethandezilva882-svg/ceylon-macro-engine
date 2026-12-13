@@ -4,7 +4,7 @@ A full-stack web app that tracks how the cost of living in Sri Lanka has changed
 
 What it does
 Tracks CBSL policy rates (SDFR, SLFR), inflation (CCPI/NCPI), and LKR exchange rates across 14 currencies
-Automatically ingests and stores CBSL data with idempotent scrapers (re-runs never create duplicates)
+Imports manually downloaded CBSL files (python -m Scrapers.refresh); re-runs never create duplicates
 Detects macro events such as rate hikes, rate cuts, inflation spikes, and sharp LKR depreciation
 Analyses relationships like "how does inflation move 6 to 12 months after a rate hike" and how LKR depreciation passes through to imported inflation
 Personal basket feature: set your own spending weights and see your personal inflation rate vs official CPI

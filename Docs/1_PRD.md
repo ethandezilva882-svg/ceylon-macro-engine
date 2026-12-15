@@ -1,6 +1,6 @@
 # Ceylon Cost of Living Engine — PRD v3
 
-**Status:** Rebrand from "Ceylon Macro Engine" (CSE stock correlation tool). CSE stock/index data dropped entirely due to their ToS explicitly prohibiting AI-based scraping. This version is 100% built on CBSL/government-published macroeconomic data, no exchange data, no equities.
+**Status:** Rebrand from "Ceylon Macro Engine". An early prototype also looked at Colombo Stock Exchange (CSE) data. That was dropped because the CSE website terms allow personal, non-commercial viewing only and restrict copying and storing their data without written permission. This version is built entirely on CBSL/government-published macroeconomic data, no exchange data, no equities.
 
 **Core idea:** Track how the real cost of living in Sri Lanka has changed over time, using CBSL policy rates, inflation, and exchange rates, and let users build a personalized "basket" to see how inflation has actually hit their specific spending pattern, not just the headline CPI number.
 
@@ -14,9 +14,8 @@
 - Backend stack: FastAPI, SQLAlchemy, Alembic, python-jose, passlib
 - Frontend stack: React, Vite, Recharts, D3, Axios
 
-## What gets removed
-- `Scrapers/market_index_scraper.py`
-- CSE stock price scraper file (t1-6 era)
+## What was removed (all done)
+- The prototype market index and stock price scrapers
 - `SectorIndex`, `ForeignFlow`, `StockPrice` models and tables
 - Any `/market`, stock-correlation, or stock-portfolio code already written
 
@@ -24,7 +23,7 @@
 
 ## Phase 1: Data Layer (continued)
 - [x] t1-1 to t1-5: schema, models, CBSL rate scraper, CPI scraper, exchange rate scraper — done, unchanged
-- [ ] **t1-12:** Migration to drop `sector_indices`, `foreign_flow`, and stock-related tables
+- [x] **t1-12:** Migration to drop `sector_indices`, `foreign_flow`, and stock-related tables
 - [ ] **t1-13:** Build a CPI sub-group scraper if CBSL/Department of Census and Statistics publishes a food vs non-food vs housing breakdown (more useful for "cost of living" framing than headline CPI alone)
 - [ ] **t1-14 (stretch):** Build a fuel price scraper (Ceylon Petroleum Corporation publishes price revisions publicly, this is government-published pricing, not a private exchange's proprietary feed)
 - [ ] t1-9: Data validation layer — still needed, generalize across all surviving scrapers, no longer stock-specific
@@ -56,7 +55,7 @@
 - [ ] t5-1 to t5-5: same structure as before, now studying rate-cut/inflation lag effects, currency depreciation pass-through to import-heavy CPI categories, and crisis-period (2022 default, IMF program) deep dives — no stock data involved anywhere
 
 ## Phase 6: Polish, Deploy & Document
-- [ ] t6-1 to t6-7: unchanged in structure. README and LinkedIn copy must NOT reference stock correlation or imply CSE data ever existed in the deployed product, since that scope is fully gone. Frame purely as a Sri Lankan macroeconomic / cost-of-living analysis tool.
+- [ ] t6-1 to t6-7: unchanged in structure. README and LinkedIn copy should describe the product as a Sri Lankan macroeconomic / cost-of-living analysis tool built only on CBSL data. A short, honest project-history note about the dropped prototype is fine. Do not claim any exchange data is part of the product.
 
 ---
 

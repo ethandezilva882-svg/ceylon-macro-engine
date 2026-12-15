@@ -2,15 +2,15 @@
 ## docs/6_Implementation_Plan.md — Ceylon Cost of Living Engine
 
 **Version:** 1.0
-**Scope:** Sequencing for the rest of the build, post-CSE-cleanup.
+**Scope:** Sequencing for the rest of the build, post-rebrand cleanup.
 
 ### Phase 1 cleanup (do this before anything else)
 
-1. **t1-12** — Alembic migration: drop `sector_indices`, `foreign_flow`, `stock_prices` — DONE
-2. Delete `Scrapers/market_index_scraper.py`
-3. Delete the old CSE stock price scraper file from t1-6
+1. **t1-12** — Remove the dropped prototype tables from the schema — DONE
+2. Delete the prototype market index scraper — DONE
+3. Delete the prototype stock price scraper — DONE
 4. Strip `SectorIndex`, `ForeignFlow`, `StockPrice` model classes out of `Backend/models.py` — DONE
-5. Remove Playwright from `requirements.txt`
+5. Remove Playwright from `requirements.txt` — DONE
 6. Rewrite `README.md`
 7. **t1-9** — Generalize the validation layer across the 3 surviving scrapers
 8. **t1-10** — APScheduler daily job
@@ -51,7 +51,7 @@ VPS, Nginx, systemd, HTTPS, then final README/LinkedIn copy pass.
 
 ### Milestones
 
-- **M1:** Schema clean, scrapers refreshed, no CSE remnants anywhere
+- **M1:** Schema clean, scrapers refreshed, no leftover code or data from dropped prototypes
 - **M2:** Macro API live, homepage renders real data
 - **M3:** Correlation engine returns trustworthy numbers
 - **M4:** Auth + basket feature end to end

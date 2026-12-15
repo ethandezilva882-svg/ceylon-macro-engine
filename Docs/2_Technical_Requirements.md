@@ -42,7 +42,7 @@ No message queue, no caching layer, no microservices. This is a single-server de
 ### 2.4 Scraping
 - requests + BeautifulSoup4 for CBSL Excel URL discovery
 - openpyxl for Excel parsing
-- No Playwright needed going forward (was only used for CSE, which is dropped)
+- No Playwright needed (all scrapers use requests, BeautifulSoup4 and openpyxl)
 - All scraper functions must be idempotent: re-running should insert missing records and skip existing ones, never duplicate
 
 ### 2.5 Scheduling
@@ -185,6 +185,6 @@ GET  /api/basket/impact?from=YYYY-MM-DD&to=YYYY-MM-DD
 
 ---
 
-## 10. What Playwright Is No Longer Needed For
+## 10. Playwright
 
-Playwright was only used for CSE scraping (dynamic page rendering). All remaining scrapers (CBSL rates, CPI, exchange rates) work with requests + BeautifulSoup4 + openpyxl. Playwright can be removed from requirements.txt when doing the Phase 1 cleanup unless a future scraper specifically needs it.
+Not used. All scrapers (CBSL rates, CPI, exchange rates) work with requests + BeautifulSoup4 + openpyxl, and Playwright is not in requirements.txt. Only add it back if a future data source genuinely needs dynamic page rendering and its terms allow automated access.

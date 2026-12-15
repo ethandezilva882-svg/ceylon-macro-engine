@@ -3,8 +3,8 @@
 Squashes the original three migrations (initial schema, lkr_usd->exchange_rates,
 drop_cse_tables) into one clean baseline. Those migrations assumed cbsl_rates,
 inflation_data, and macro_events already existed from manual pre-Alembic setup,
-and referenced dead CSE stock tables (lkr_usd, sector_indices, foreign_flow,
-stock_prices) that never belonged in the deployed schema per PRD v3. This
+and referenced tables from a dropped prototype (lkr_usd, sector_indices,
+foreign_flow, stock_prices) that were never part of the deployed schema. This
 baseline creates exactly what models.py defines, nothing else, so the full
 chain can build the schema from scratch on any empty database.
 

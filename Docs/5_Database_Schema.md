@@ -1,6 +1,6 @@
 # Ceylon Cost of Living Engine — Database Schema
 
-**Version:** 3.0 (post-rebrand, CSE tables removed)  
+**Version:** 3.0 (post-rebrand)  
 **Last Updated:** July 2026  
 **DB:** PostgreSQL 18  
 
@@ -148,30 +148,15 @@ CREATE INDEX idx_macro_events_type ON macro_events(event_type);
 
 ---
 
-## Tables to DROP (migration needed) - COMPLETE
+## Removed tables - COMPLETE
 
-These were created in Phase 1 for CSE data that is no longer part of the project:
-
-```sql
-DROP TABLE IF EXISTS sector_indices;
-DROP TABLE IF EXISTS foreign_flow;
-DROP TABLE IF EXISTS stock_prices;
-```
-
-Done via migration `a1b2c3d4e5f6_drop_cse_tables.py`.
+The tables from the dropped exchange-data prototype (`sector_indices`, `foreign_flow`, `stock_prices`) are no longer part of the schema. The baseline migration `a1e5f9c3d072_rebuild_baseline_schema.py` creates exactly the tables in `Backend/models.py` and nothing else.
 
 ---
 
 ## Migration Plan
 
-**Completed migration:** `a1b2c3d4e5f6_drop_cse_tables`
-
-Operations completed:
-1. Dropped `sector_indices`
-2. Dropped `foreign_flow`
-3. Dropped `stock_prices`
-
-`users`, `baskets`, and `macro_events` already exist in the DB from an earlier migration.
+**Current migration:** `a1e5f9c3d072_rebuild_baseline_schema`, a single baseline that builds the full schema from an empty database, including `users`, `baskets` and `macro_events`.
 
 ---
 

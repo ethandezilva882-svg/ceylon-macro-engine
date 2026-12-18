@@ -33,4 +33,4 @@ What I did about it:
 - Confirmed in December 2026 that the current code, database and data folder hold no CSE data. The old code is still visible in Git history, and I chose not to rewrite public history to hide it.
 - Rule going forward: read a source's terms first. Never disguise requests to get around a block. CBSL's site blocks scripts, so its files are downloaded by hand and imported with `python -m Scrapers.refresh`.
 
-<!-- Ethan: add 2 to 3 sentences in your own words on what you would do differently next time, and what this taught you about compliance. Delete this comment when you are done. -->
+What I would do differently: read a source's terms before I write any code against it, not after, and check whether they allow storing data before I build a database around it. I would also never make a script look like a normal visitor to get past a block, because that works around a control instead of respecting it. The gap was in my process, since I had no step that said "check the terms first", so that step now comes before any new data source.

@@ -21,7 +21,7 @@ Backend: Python, FastAPI, Uvicorn
 Database: PostgreSQL, SQLAlchemy, Alembic
 Scraping: Requests, BeautifulSoup4, openpyxl
 Data: Pandas, NumPy
-Scheduling: APScheduler
+Scheduling: APScheduler (optional, not started by the app)
 Auth: JWT (python-jose), bcrypt (passlib)
 Frontend: React, Vite, Recharts, D3
 Project structure
@@ -55,6 +55,14 @@ In active development.
 [ ] Frontend dashboard and correlation charts
 [ ] Personal basket feature
 [ ] Deployment
+Project history
+
+This project started as a tool correlating CBSL data with Colombo Stock Exchange (CSE) prices. In June 2026 I wrote a prototype that queried CSE's website API and stored the results locally. After reading CSE's website terms (https://www.cse.lk/disclaimer), which allow personal, non-commercial viewing but restrict copying and storing their data without written permission, I removed the code in July 2026, dropped the related database tables and rescoped the project to CBSL-published data only. No CSE data is kept in this repository or the database. See SECURITY.md for what I learned from it.
+
+Licence and data
+
+The code is MIT licensed. The data is not covered by that licence, see NOTICE.md.
+
 Disclaimer
 
 Unofficial student project, not affiliated with or endorsed by the Central Bank of Sri Lanka (CBSL). For educational purposes only. Not financial advice.

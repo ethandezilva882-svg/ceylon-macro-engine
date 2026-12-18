@@ -62,7 +62,12 @@ export default function App() {
 
       <footer className="site-footer">
         <div className="container">
-          <span>Data source: Central Bank of Sri Lanka (CBSL)</span>
+          <span>
+            Data source:{" "}
+            <a href="https://www.cbsl.gov.lk" target="_blank" rel="noopener noreferrer">
+              Central Bank of Sri Lanka (CBSL)
+            </a>
+          </span>
           <a href="https://github.com/ethandezilva882-svg/ceylon-macro-engine">GitHub</a>
           <Link to="/privacy">Privacy</Link>
           <span>Unofficial student project, not affiliated with CBSL. For educational purposes only, not financial advice.</span>
